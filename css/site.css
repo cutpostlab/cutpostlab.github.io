@@ -56,7 +56,8 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 /* первый экран: знак, строка о том, что делаем, и связь */
 .hero { padding-top: clamp(32px, 6vw, 80px); }
 .hero h1 { letter-spacing: normal; }
-.mark { position: relative; display: inline-block; font-weight: 700; font-size: clamp(64px, 14.5vw, 196px); line-height: .92; letter-spacing: -.045em; white-space: nowrap; }
+/* на компьютере знак не больше 120px (было 196px): Илья 10.12, «не такое огромное»; телефоны не изменились */
+.mark { position: relative; display: inline-block; font-weight: 700; font-size: clamp(64px, 14.5vw, 120px); line-height: .92; letter-spacing: -.045em; white-space: nowrap; }
 .mark > span, .mark > i { display: inline-block; }
 .mark > i { font-style: normal; font-weight: 400; color: var(--rec); }
 .mark .ph { position: absolute; left: 0; top: .1em; width: max(3px, .018em); height: .76em; margin-left: max(-1.5px, -.009em); background: var(--rec); transform-origin: 50% 0; opacity: 0; pointer-events: none; }
@@ -90,6 +91,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .svc dt { font-weight: 600; }
 .svc dd { color: var(--mute); }
 .svc dd b { font-weight: 600; color: var(--ink); }
+
+/* как работаем: обещания одной строкой (ответы на главные жалобы из research/buyers.md) */
+.promise { border-top: 1.5px solid var(--ink); }
+.promise li { padding: 15px 0 16px; border-bottom: 1px solid var(--line); font-size: var(--f3); line-height: 1.4; color: var(--mute); }
+.promise b { font-weight: 600; color: var(--ink); }
 
 /* цены */
 .prices { border-top: 1.5px solid var(--ink); }
@@ -128,6 +134,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   .works .v { font-size: 22px; }
   .works .r { font-size: var(--f4); }
   .svc > div, .ways li { grid-template-columns: minmax(0, 1fr); }
+  .promise li { font-size: var(--f4); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
