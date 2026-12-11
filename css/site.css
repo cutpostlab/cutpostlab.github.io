@@ -1,6 +1,5 @@
 /* VOICE   short and exact: a small studio that releases videos for authors and companies, from the topic to the upload
-   IDEA    the cut: a red playhead scrubs the joined word "CutPost", cuts it after "Cut", "Post" slides away and the & lands in the gap
-           (11.12; the ident in the videos still drops the line from above). Hovering or tapping the wordmark plays the cut again
+   IDEA    the cut: the wordmark is split by a red edit line and the & lands in the gap (the same motion as the ident in the videos)
    COLOUR  white paper, near-black ink, warm greys; red only for the & and the edit line
    TYPE    Geologica 700 for the wordmark, headings and numbers, 400 for text, tabular figures for views and money
    LAYOUT  one column, thin rules between sections, a works table, no cards and no colour bands (10.12: the hero diagram is gone) */
@@ -63,13 +62,9 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 /* на компьютере знак не больше 120px (было 196px): Илья 10.12, «не такое огромное»; телефоны не изменились */
 .mark { position: relative; display: inline-block; font-weight: 700; font-size: clamp(64px, 14.5vw, 120px); line-height: .92; letter-spacing: -.045em; white-space: nowrap; }
 .mark > span, .mark > i { display: inline-block; }
-.mark > i { font-style: normal; font-weight: 400; color: var(--rec); white-space: pre; transform-origin: 50% 62%; }
-/* плейхед: красная линия с флажком сверху, как в монтажной программе; виден только во время склейки */
-.mark .ph { position: absolute; left: 0; top: .05em; width: 0; height: .8em; pointer-events: none; }
-.mark .ph > span { position: absolute; top: 0; bottom: 0; left: min(-1px, -.01em); width: max(2px, .02em); background: var(--rec); opacity: 0; transform-origin: 50% 60%; }
-.mark .ph > span::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: .1em; height: .09em; margin-left: -.05em; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
-/* до склейки знак стоит слитно и виден сразу: у «&» нет ширины */
-.cutting .mark > .ma { width: 0; opacity: 0; }
+.mark > i { font-style: normal; font-weight: 400; color: var(--rec); }
+.mark .ph { position: absolute; left: 0; top: .1em; width: max(3px, .018em); height: .76em; margin-left: max(-1.5px, -.009em); background: var(--rec); transform-origin: 50% 0; opacity: 0; pointer-events: none; }
+.cutting .mark > span, .cutting .mark > i { opacity: 0; }
 .tag { display: block; margin-top: clamp(22px, 2.6vw, 34px); max-width: 21ch; font-size: clamp(26px, 3vw, 40px); line-height: 1.12; letter-spacing: -.02em; }
 .lead { margin-top: 16px; max-width: 34em; font-size: clamp(17px, 1.4vw, 19px); color: var(--mute); }
 .cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }

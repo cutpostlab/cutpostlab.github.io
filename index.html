@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cut &amp; Post — выпускающая студия: монтаж, обложки и выкладка роликов</title>
-<meta name="claude:search" content="Сайт студии Cut & Post (cutpostlab.com): выпуск роликов от темы до публикации — ресёрч, монтаж, звук и музыка, обложки, шортсы, выкладка, каналы под ключ для компаний. Белая страница: знак Cut & Post — при загрузке красный плейхед проходит по слову «CutPost» и режет его, в разрез встаёт «&» (при наведении склейка повторяется); таблица работ с просмотрами, «Как работаем» (не пропадаем, черновик через 2 рабочих дня или выпуск бесплатно, два круга правок, первый выпуск с возвратом денег), цены «от» и связь через Telegram и почту.">
+<meta name="claude:search" content="Сайт студии Cut & Post (cutpostlab.com): выпуск роликов от темы до публикации — ресёрч, монтаж, звук и музыка, обложки, шортсы, выкладка, каналы под ключ для компаний. Белая страница: знак Cut & Post, который разрезает красная линия, таблица работ с просмотрами, «Как работаем» (не пропадаем, черновик через 2 рабочих дня или выпуск бесплатно, два круга правок, первый выпуск с возвратом денег), цены «от» и связь через Telegram и почту.">
 <meta name="description" content="Выпускаем ролики от темы до публикации: ресёрч, монтаж, звук и музыка, обложки, шортсы и выкладка на YouTube, VK Видео, Rutube, Дзен и в Telegram. Для авторов и компаний.">
 <link rel="canonical" href="https://cutpostlab.com/">
 <meta name="color-scheme" content="light dark">
@@ -26,12 +26,10 @@
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>
-  // Знак режется при загрузке. До начала анимации он стоит слитно, «CutPost», и виден сразу.
-  // Если основной скрипт внизу страницы не запустился, через 3 с знак встаёт в конечный вид.
+  // Знак «разрезается» при загрузке. Пока анимация не началась, буквы скрыты; через 2,5 с они видны в любом случае.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const r = document.documentElement;
-    r.classList.add('cutting');
-    setTimeout(() => r.classList.contains('cut-on') || r.classList.remove('cutting'), 3000);
+    document.documentElement.classList.add('cutting');
+    setTimeout(() => document.documentElement.classList.remove('cutting'), 2500);
   }
 </script>
 </head>
@@ -52,7 +50,7 @@
 <main id="main">
 <section class="band hero" aria-labelledby="hero-h">
   <div class="wrap">
-    <h1 id="hero-h"><span class="mark" id="mark" translate="no"><span class="mc">Cut</span><i class="ma"> &amp; </i><span class="mp">Post</span><b class="ph" aria-hidden="true"><span></span></b></span>
+    <h1 id="hero-h"><span class="mark" id="mark" translate="no"><span class="mc">Cut</span> <i class="ma">&amp;</i> <span class="mp">Post</span><b class="ph" aria-hidden="true"></b></span>
       <span class="tag">Выпускаем ролики от&nbsp;темы до&nbsp;публикации</span></h1>
     <p class="lead">Изучаем тему, монтируем, пишем музыку, делаем обложки и&nbsp;шортсы и&nbsp;выкладываем на&nbsp;все&nbsp;площадки. Для&nbsp;авторов и&nbsp;компаний.</p>
     <div class="cta">
@@ -150,61 +148,41 @@
 
 <script>
 {
-  // Знак — монтажная склейка. Красный плейхед проходит по слову «CutPost», как по дорожке в монтажке,
-  // режет его после «Cut», «Post» отъезжает, в разрез встаёт «&». Наведение мышью или касание повторяет склейку.
-  // В разметке знак уже в конечном виде; класс .cutting из <head> ставит его слитно, пока анимация не началась.
-  const root = document.documentElement;
+  // Знак: красная линия склейки разрезает «CutPost», «Post» отъезжает, в разрез встаёт «&».
+  // То же движение, что у титра в роликах (brand/ident). В разметке знак уже в конечном виде.
   const mark = document.getElementById('mark');
+  const root = document.documentElement;
   if (mark && root.classList.contains('cutting')) {
-    root.classList.add('cut-on');
-    const c = mark.querySelector('.mc'), a = mark.querySelector('.ma'), p = mark.querySelector('.mp');
-    const head = mark.querySelector('.ph'), line = head.firstElementChild;
-    const EXPO = 'cubic-bezier(.16,1,.3,1)', SCRUB = 'cubic-bezier(.6,0,.2,1)', BACK = 'cubic-bezier(.34,1.45,.64,1)', IN = 'cubic-bezier(.5,0,.75,0)';
-    // кадры по времени: [мс, свойства, кривая до следующего кадра]
-    const tl = (el, T, frames) => el.animate(frames.map(([ms, k, easing]) => Object.assign({ offset: ms / T }, k, easing ? { easing } : {})), { duration: T, fill: 'both' });
-    let anims = [], busy = true;
-    const settle = () => Promise.all(anims.map((x) => x.finished)).then(() => { anims.forEach((x) => x.cancel()); anims = []; busy = false; }, () => {});
-    const tx = (x) => ({ transform: `translateX(${x}px)` });
-
-    const cut = () => {
-      const m = mark.getBoundingClientRect(), x = c.getBoundingClientRect().right - m.left, gap = a.getBoundingClientRect().width, mid = x + gap / 2, T = 1150;
-      anims = [
-        tl(head, T, [[0, tx(0)], [80, tx(0), SCRUB], [500, tx(x)], [570, tx(x), EXPO], [980, tx(mid)], [T, tx(mid)]]),
-        tl(line, T, [[0, { opacity: 0, transform: 'scale(1,1)' }], [80, { opacity: 1, transform: 'scale(1,1)' }], [500, { opacity: 1, transform: 'scale(1,1)' }],
-          [530, { opacity: 1, transform: 'scale(2.4,1.06)' }], [570, { opacity: 1, transform: 'scale(1,1)' }], [770, { opacity: 1, transform: 'scale(1,1)' }, IN],
-          [950, { opacity: 0, transform: 'scale(1,0)' }], [T, { opacity: 0, transform: 'scale(1,0)' }]]),
-        tl(p, T, [[0, tx(-gap)], [570, tx(-gap), EXPO], [980, tx(0)], [T, tx(0)]]),
-        tl(a, T, [[0, { opacity: 0, transform: 'scale(.5)' }], [690, { opacity: 0, transform: 'scale(.5)' }, BACK], [1000, { opacity: 1, transform: 'scale(1)' }], [T, { opacity: 1, transform: 'scale(1)' }]]),
-      ];
-      settle();
-    };
-
-    // повтор: «&» уходит, «Post» возвращается вплотную, затем та же склейка
-    const replay = () => {
-      if (busy) return;
-      busy = true;
-      const gap = a.getBoundingClientRect().width, T = 300;
-      anims = [
-        tl(p, T, [[0, tx(0), IN], [T, tx(-gap)]]),
-        tl(a, T, [[0, { opacity: 1, transform: 'scale(1)' }, IN], [210, { opacity: 0, transform: 'scale(.5)' }], [T, { opacity: 0, transform: 'scale(.5)' }]]),
-      ];
-      Promise.all(anims.map((x) => x.finished)).then(() => { anims.forEach((x) => x.cancel()); cut(); }, () => {});
-    };
-    let wait;
-    mark.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wait = setTimeout(replay, 160); });
-    mark.addEventListener('pointerleave', () => clearTimeout(wait));
-    mark.addEventListener('click', (e) => { if (e.pointerType && e.pointerType !== 'mouse') replay(); });
-
-    // старт: когда шрифт загружен и вкладка видна; если шрифт грузится дольше 1,5 с — знак сразу в конечном виде
-    const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
-    fonts.then(() => {
-      if (document.fonts && document.fonts.status !== 'loaded') { root.classList.remove('cutting'); busy = false; return; }
-      const go = () => {
-        if (document.hidden) { document.addEventListener('visibilitychange', go, { once: true }); return; }
-        setTimeout(() => { root.classList.remove('cutting'); cut(); }, 120);
+    const c = mark.querySelector('.mc'), a = mark.querySelector('.ma'), p = mark.querySelector('.mp'), ph = mark.querySelector('.ph');
+    const clamp = (x) => Math.min(1, Math.max(0, x));
+    const seg = (u, s, e) => clamp((u - s) / (e - s));
+    const out3 = (x) => 1 - Math.pow(1 - x, 3);
+    const inOut3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const back = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2);
+    const run = () => {
+      if (!root.classList.contains('cutting')) return;
+      const m = mark.getBoundingClientRect(), rc = c.getBoundingClientRect(), rp = p.getBoundingClientRect(), ra = a.getBoundingClientRect();
+      const x0 = rc.right - m.left, gap = rp.left - rc.right, aMid = (ra.left + ra.right) / 2 - m.left;
+      let t0 = null;
+      const frame = (now) => {
+        if (t0 === null) { t0 = now; root.classList.remove('cutting'); }
+        const u = (now - t0) / 1000 - 0.1;
+        const drop = out3(seg(u, 0, 0.18)), open = out3(seg(u, 0.08, 0.5)), split = inOut3(seg(u, 0.58, 1.0));
+        const ampIn = seg(u, 0.74, 1.08), lineH = drop * (1 - out3(seg(u, 0.7, 0.98)));
+        const mid = x0 + split * gap / 2;
+        c.style.clipPath = `inset(-20% 0 -20% ${(1 - open) * 100}%)`;
+        p.style.clipPath = `inset(-20% ${(1 - open) * 100}% -20% 0)`;
+        p.style.transform = `translateX(${-(1 - split) * gap}px)`;
+        ph.style.opacity = lineH > 0.01 ? 1 : 0;
+        ph.style.transform = `translateX(${mid}px) scaleY(${lineH})`;
+        a.style.opacity = clamp(ampIn * 1.6);
+        a.style.transform = `translateX(${mid - aMid}px) scale(${0.55 + 0.45 * back(ampIn)})`;
+        if (u < 1.15) requestAnimationFrame(frame);
+        else for (const el of [c, p, a, ph]) el.removeAttribute('style');
       };
-      go();
-    });
+      requestAnimationFrame(frame);
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
   }
 }
 </script>
